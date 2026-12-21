@@ -1,0 +1,14 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OCrypt
+GenericName=Modern Crypto Tool
+Comment=Modern encryption and public-key seal
+Exec=OCrypt
+Icon=/usr/share/icons/Owl.png
+Terminal=true
+Categories=OCipher;
+Keywords=ocrypt;crypto;encryption;aes;rsa;seal;owlsec;
+StartupNotify=true
