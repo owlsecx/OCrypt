@@ -6,7 +6,7 @@
 # DEVELOPER  : khaled.s.haddad
 # WEBSITE    : owlsec.org
 # YEAR       : 2026
-# VERSION    : v1.0
+# VERSION    : 2.0.0
 # ============================================================
 # Modern encryption. Passwords are stretched with PBKDF2-SHA256.
 # Keys and exports go under ~/.local/share/ocrypt, not the working

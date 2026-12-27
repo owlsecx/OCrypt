@@ -1,5 +1,5 @@
 from .deps import argparse, sys
-from .ciphers import open_seal_file, open_seal_text, seal_file, seal_text
+from .ciphers import open_seal_file, open_seal_text, rsa_keypair, seal_file, seal_text
 from .constants import C, OCryptError, PROJECT_NAME, VERSION
 from .menu import main_menu
 from .ui import color, read_pem
@@ -20,12 +20,24 @@ def main(argv=None):
     parser.add_argument("--open-text", action="store_true", help="Open sealed text with an RSA private key")
     parser.add_argument("--seal-file", action="store_true", help="Seal a file to an RSA public key")
     parser.add_argument("--open-file", action="store_true", help="Open a sealed file")
+    parser.add_argument("--gen-rsa", action="store_true", help="Generate an RSA keypair (writes PEM files)")
+    parser.add_argument("--bits", type=int, default=2048, help="RSA key size for --gen-rsa: 2048|3072|4096")
     parser.add_argument("--public", metavar="PEM", help="RSA public key")
     parser.add_argument("--private", metavar="PEM", help="RSA private key")
     parser.add_argument("--text", help="Plain text, or a sealed blob")
     parser.add_argument("--in", dest="src", help="Input file")
     parser.add_argument("--out", dest="dst", help="Output file")
     args = parser.parse_args(argv)
+    if args.gen_rsa:
+        try:
+            info = rsa_keypair(args.bits, args.dst or "ocrypt_rsa")
+        except OCryptError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        print(f"RSA-{info['bits']} keypair generated:")
+        print(f"  public : {info['public_path']}")
+        print(f"  private: {info['private_path']}")
+        return 0
     actions = [args.seal_text, args.open_text, args.seal_file, args.open_file]
     if not any(actions):
         main_menu()

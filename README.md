@@ -8,7 +8,7 @@ PBKDF2-SHA256 · AES · ChaCha20 · Fernet · RSA key generation · RSA-OAEP sea
   <img src="https://img.shields.io/badge/Category-OCipher-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OCipher"/>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
 <p align="center"><a href="https://owlsec.org"><b>owlsec.org</b></a></p>
@@ -28,6 +28,8 @@ OCrypt provides modern symmetric encryption and public-key sealing for files and
 - RSA-OAEP seal/open for text and files of any size
 - Dedicated key and export storage under ~/.local/share/ocrypt
 - CLI seal/open paths for automation alongside interactive use
+- **CLI key generation** — `--gen-rsa --bits 2048|3072|4096` writes a PEM keypair, so
+  the whole seal/open workflow is scriptable without the interactive menu
 - Clear separation of public seal versus private open operations
 
 ## ⚙️ Requirements

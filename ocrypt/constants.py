@@ -1,5 +1,5 @@
 PROJECT_NAME = "OCrypt"
-VERSION = "v1.0"
+VERSION = "2.0.0"
 DEVELOPER = "khaled.s.haddad"
 WEBSITE = "owlsec.org"
 YEAR = "2026"
